@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity usa tu computadora — deja de copiar y pegar</title>
+<meta name="description" content="Copias lo que te da la IA, cambias de aplicación y lo pegas. Antigravity puede hacerlo por ti con Cua Driver y el límite que tú elijas. Kit gratis.">
+<meta property="og:title" content="Antigravity usa la computadora por ti">
+<meta property="og:description" content="La IA abre aplicaciones, hace clic y escribe. Tú das el visto bueno. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/antigravity-usa-seu-pc/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/antigravity-usa-seu-pc/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/antigravity-usa-seu-pc/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/antigravity-usa-seu-pc/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.scan [data-at]{opacity:.12;transition:opacity .35s,transform .35s}
+.scan [data-at].on{opacity:1}
+.tela{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.jan,.site,.pdf{border:1px solid var(--line);border-radius:10px;padding:12px}
+.jan b,.site b{display:block;font-size:.9rem;margin-bottom:8px}
+.jan i,.site i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:6px}
+.jan.cur{border-color:var(--fill)}
+.fala{font-weight:600;margin:10px 0}
+.nao{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.pdf{display:flex;justify-content:space-between;margin-top:16px;font-weight:600}
+.seta{text-align:center;margin:8px 0}
+.mini{width:100%;border-collapse:collapse}
+.mini th,.mini td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.cartao{margin-top:14px;border:1px solid var(--fill);border-radius:10px;padding:10px 12px}
+.cartao b{display:inline-block;margin-left:8px;background:var(--fill);color:var(--tinta);border-radius:6px;padding:2px 10px}
+.linha-ia{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0}
+.linha-ia .no{border:1px solid var(--fill);border-radius:10px;padding:10px 12px;font-weight:700}
+.linha-ia em{font-style:normal;font-size:.9rem}
+.site{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.site b{grid-column:1/-1;margin:0}
+.site i{height:44px;margin:0}
+#importantes .questao figure.largo{max-width:560px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🖱️ Antigravity usa tu computadora</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 niveles</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Antigravity</span> <span class="esp">usa tu computadora con límites</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Lo pides una vez.</span> <span class="l">La IA hace clic y escribe.</span> <span class="l"><em>Solo das el visto bueno.</em></span></span>
+</h1>
+<p class="lead">Copias lo que te da la IA, cambias de app y lo pegas. Luego vuelves y repites todo. Antigravity, la app de IA de Google, puede encargarse de ese vaivén con Cua Driver, el programa que ve la pantalla y hace clic. Este kit conecta los dos, te deja elegir hasta dónde puede llegar la IA y te da la instrucción lista para copiar.</p>
+</div>
+<figure class="f2"><img alt="Banner del kit: la IA usa tu computadora con límites" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los 3 niveles</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit es gratis y no necesitas programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona en Mac, Windows 10 u 11 y Linux.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>12 pruebas superadas. Aún no hemos probado el kit con Cua Driver instalado.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Ilustración de una IA usando una computadora" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres que la IA haga el trabajo en tus apps y que no se limite a decirte cómo hacerlo.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>la conexión: conecta la IA con tu computadora sin borrar las conexiones que ya tenías;</li>
+<li>el límite: tres niveles, desde solo mirar hasta acceso completo;</li>
+<li>la instrucción: un texto listo para usar que le dice a la IA que se detenga antes de enviar, borrar o pagar.</li>
+</ul>
+<p class="mut">Son dos herramientas de empresas distintas. Antigravity es de Google. Cua Driver es un programa de código abierto de la empresa Cua que ve la pantalla y hace clic.</p>
+<h2 style="margin-top:44px">Qué es Cua Driver</h2>
+<p class="sub">Es un programa gratuito que instalas en tu computadora. Le muestra a la IA las ventanas abiertas y sigue sus instrucciones para abrir una app, hacer clic o escribir. Cua Driver no toma decisiones por su cuenta. Antigravity decide y tú das el visto bueno.</p>
+<p class="analogia"><b>Como en el día a día:</b> Antigravity es quien piensa y Cua Driver hace de ojos y manos. Este kit es la credencial que indica qué puertas pueden abrir esas manos.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer que trabaja en una oficina pequeña" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Pasas datos de un lugar a otro</h3>
+<p>Copias un pedido de un PDF a una hoja de cálculo o llenas un formulario que siempre pide los mismos datos. Son tareas que vale la pena probar con la IA mientras supervisas.</p>
+<p class="usa">Usa el nivel Ayudar y la instrucción lista para usar</p></article>
+<article class="pub"><img alt="Hombre aprendiendo sobre tecnología en casa" class="quem-img" height="507" loading="lazy" src="../assets/quem-curioso.jpg" width="760"/>
+<h3>Estás aprendiendo a usar la IA</h3>
+<p>Ya conversas con la IA y quieres verla trabajar. Empieza con una prueba sencilla. Pídele que escriba «Hola» en el editor de texto.</p>
+<p class="usa">Usa los niveles Mirar y Ayudar con la primera prueba</p></article>
+<article class="pub"><img alt="Persona programando en su lugar de trabajo" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>Ya trabajas con varias IAs</h3>
+<p>Quieres que una IA le pase el trabajo a otra. También quieres conservar las conexiones que ya configuraste y limitar el acceso al mouse y al teclado.</p>
+<p class="usa">Usa la conexión segura y el límite de herramientas</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Los pasos del kit: instalar, elegir el nivel, conectar, preparar la instrucción, aprobar y verificar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la instrucción a la tarea terminada en 4 pasos</h2>
+<p class="sub">Los dos primeros los haces una sola vez. Los otros dos, con cada tarea.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Instalas los dos programas</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Instala <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity</a> y <a href="https://cua.ai/docs/cua-driver/quickstart" target="_blank" rel="noopener">Cua Driver</a> desde sus páginas oficiales. La de Cua Driver está en inglés, pero tu IA puede ayudarte. En Mac, el sistema pide dos permisos: uno para usar el mouse y el teclado y otro para ver la pantalla.</p></div>
+<p class="porque"><span>Por qué</span> Sin el segundo permiso, la IA no puede ver la pantalla.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>El kit conecta los programas con el nivel que elegiste</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Te muestra qué va a cambiar. Si das tu aprobación, guarda una copia de la configuración y solo agrega la nueva conexión.</p></div>
+<p class="porque"><span>Por qué</span> Reemplazar la configuración borraría las otras conexiones de Antigravity.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Das la instrucción</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Indica qué tarea debe hacer la IA, qué apps puede usar y cómo saber cuándo ha terminado. El kit agrega las reglas.</p></div>
+<p class="porque"><span>Por qué</span> Una de las reglas dice: "No me pidas que copie ni pegue nada". Así, la IA pasa la información de una app a otra.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA trabaja y das tu aprobación</h3></header>
+<div class="quem"><span class="tag">La IA</span><p>Muestra el plan, abre la app, hace clic, escribe y vuelve a mirar la pantalla para verificar el resultado.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Responde a las solicitudes de permiso que aparecen durante la tarea.</p></div>
+<p class="porque"><span>Por qué</span> Con la configuración predeterminada, Antigravity te pide permiso cada vez que usa una herramienta externa.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 niveles</p>
+<h2>Hasta dónde puede llegar la IA en tu computadora</h2>
+<p class="sub">Empiezas en el primer nivel y subes solo cuando la tarea lo requiere. Las animaciones son dibujos de ejemplo, no grabaciones.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Solo mirar</span><button data-btn="" type="button">Pausar</button></div>
+<div class="tela"><div class="jan" data-at="1"><b>Hoja de cálculo</b><i></i><i></i><i></i></div><div class="jan" data-at="2"><b>Correo</b><i></i><i></i></div></div>
+<p class="fala" data-at="3">"Veo 2 ventanas: Hoja de cálculo y Correo."</p><p class="nao" data-at="4">Este nivel no permite hacer clic</p></div>
+<div class="jl-txt">
+<p class="num">Nivel 1</p>
+<h3>Mirar</h3>
+<p class="bom">La IA mira y te cuenta lo que ve. No hace clic ni escribe.</p>
+<p>Ideal para el primer día. Compruebas si la conexión funciona y descubres qué puede ver la IA en tu pantalla.</p>
+<p class="analogia">Como en el día a día: un practicante en su primer día, sentado a tu lado, solo para observar.</p>
+<ul class="chips"><li>enumera las apps abiertas</li><li>lee la ventana</li><li>es el nivel predeterminado del kit</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Ayudar</span><button data-btn="" type="button">Pausar</button></div>
+<div class="pdf" data-at="1"><span>Pedido 1042</span><span>$180</span></div><p class="seta" data-at="2">↓ la IA pasa los datos</p>
+<table class="mini"><tr><th>Pedido</th><th>Monto</th></tr><tr data-at="3"><td>1042</td><td>180</td></tr></table>
+<p class="cartao" data-at="4">¿Puedo guardar? <b data-at="5">Sí, esta vez</b></p></div>
+<div class="jl-txt">
+<p class="num">Nivel 2</p>
+<h3>Ayudar</h3>
+<p class="bom">Con tu aprobación, la IA abre la app, hace clic y escribe.</p>
+<p>Es el nivel para las tareas del día a día. No incluye herramientas para forzar el cierre de una app, leer el portapapeles ni conectarse a tu navegador. <strong>Pero atención:</strong> con clics, menús y el teclado, la IA puede acceder a lo que esté abierto en la pantalla.</p>
+<p class="analogia">Como en el día a día: el practicante llena el formulario y te lo trae para que lo firmes.</p>
+<ul class="chips"><li>abre apps</li><li>hace clic y escribe</li><li>se detiene antes de enviar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Completo</span><button data-btn="" type="button">Pausar</button></div>
+<div class="linha-ia"><span class="no" data-at="1">Antigravity</span><em data-at="2">instrucción →</em><span class="no" data-at="2">Claude</span></div>
+<div class="site" data-at="3"><b>Tienda</b><i></i><i></i><i></i></div><p class="fala" data-at="4">"Listo. La tienda se abrió en el navegador."</p></div>
+<div class="jl-txt">
+<p class="num">Nivel 3</p>
+<h3>Completo</h3>
+<p class="bom">La IA recibe todas las herramientas de Cua Driver.</p>
+<p>Es para quienes ya conocen los riesgos. En una demostración en video que no repetimos, Antigravity le pasó a Claude la instrucción de crear una tienda en 3D. Luego supervisó el trabajo y abrió la tienda cuando estuvo lista. La persona solo aprobó las tarjetas.</p>
+<p class="analogia">Como en el día a día: le das la llave de la sala solo a quien ya demostró que trabaja bien, y te quedas cerca.</p>
+<ul class="chips"><li>todas las herramientas</li><li>solo bajo tu supervisión</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Mirar</th><th>Ayudar</th><th>Completo</th></tr></thead>
+<tbody>
+<tr><th>Ver la pantalla</th><td>sí</td><td>sí</td><td>sí</td></tr>
+<tr><th>Hacer clic y escribir</th><td>no</td><td>sí</td><td>sí</td></tr>
+<tr><th>Acceder a lo que está abierto en la pantalla</th><td>solo puede verlo</td><td>sí, con clics, menús y el teclado</td><td>sí</td></tr>
+<tr><th>Herramientas para forzar el cierre de una app y leer el portapapeles</th><td>no</td><td>no</td><td>sí</td></tr>
+<tr><th>Cuándo usarlo</th><td>el primer día y para hacer comprobaciones</td><td>hojas de cálculo, textos y registros</td><td>tareas largas bajo tu supervisión</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos preguntas antes de activar la IA</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Es seguro dejar que la IA use mi computadora?</h3>
+<p class="sub">Solo con cuidado y contigo mirando. La IA ve lo que hay en la pantalla, y una página puede contener texto escrito para engañarla.</p>
+<figure class="largo"><img alt="Una tarjeta de acceso frente a una puerta con tres cerraduras" height="507" loading="lazy" src="../assets/q-controle.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Qué te protege</h3>
+<ul class="lista sim">
+<li><div><strong>La tarjeta de aprobación</strong><span>elige "esta vez" en lugar de "siempre".</span></div></li>
+<li><div><strong>El nivel</strong><span>en el nivel Mirar, la IA no puede hacer clic ni usar el teclado. En el nivel Ayudar sí puede. Por eso siguen siendo importantes la tarjeta de aprobación y tu supervisión.</span></div></li>
+<li><div><strong>Las pausas de la instrucción</strong><span>la instrucción le pide a la IA que espere tu aprobación antes de enviar, borrar o pagar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué te toca hacer</h3>
+<ul class="lista">
+<li><div><strong>Cierra las páginas del banco, el gestor de contraseñas y los chats</strong><span>antes de empezar.</span></div></li>
+<li><div><strong>Evita el modo Turbo</strong><span>en ese modo, Antigravity actúa sin pedir aprobación.</span></div></li>
+<li><div><strong>Quédate cerca</strong><span>la instrucción guía a la IA, que aun así puede equivocarse.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> le das la llave del auto a quien lo va a estacionar, pero te llevas la billetera.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿De verdad es gratis?</h3>
+<p class="sub">Puedes empezar gratis, con un límite de uso. Los precios y modelos que aparecen abajo se consultaron en las páginas oficiales el 16 de diciembre de 2026.</p>
+<figure class="largo"><img alt="Un medidor a la mitad junto a una computadora portátil" height="507" loading="lazy" src="../assets/q-gratis.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Sin pagar</h3>
+<ul class="lista sim">
+<li><div><strong>El kit y Cua Driver</strong><span>ambos son de código abierto.</span></div></li>
+<li><div><strong>El plan gratuito de Antigravity</strong><span>incluye el modelo Gemini 4 Hydrogen y una cuota de uso que se renueva cada semana.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Con un plan de pago</h3>
+<ul class="lista">
+<li><div><strong>Modelos más potentes</strong><span>Gemini 4 Neon y Gemini 4 Carbon.</span></div></li>
+<li><div><strong>Una cuota mayor</strong><span>se renueva cada cinco horas hasta alcanzar el límite semanal.</span></div></li>
+</ul>
+<p class="mut">Para la demostración de la tienda en 3D se usó Neon. No sabemos si el plan gratuito puede lograr el mismo resultado.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como una muestra del supermercado. Te alcanza para saber si te gusta, pero no para el almuerzo de toda la familia.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con pantalla</strong><span>Mac con macOS 14 o posterior, Windows 10 u 11, o Linux de 64 bits.</span></div></li>
+<li><div><strong>Antigravity y Cua Driver</strong><span>La instrucción de abajo te ayuda a instalarlos. Siempre se necesita tu aprobación.</span></div></li>
+<li><div><strong>Python 3</strong><span>Es el lenguaje en el que se escribió el kit. Lo probamos en Linux el 16 de diciembre de 2026.</span></div></li>
+<li><div><strong>Una IA que pueda trabajar con archivos, para usar la opción más fácil</strong><span>Puede ser el propio Antigravity, Claude Code o Codex.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Que la IA acierte siempre</strong><span>Los elementos de la pantalla pueden cambiar de lugar y la IA puede hacer clic en el botón equivocado.</span></div></li>
+<li><div><strong>Que todas las aplicaciones funcionen</strong><span>Algunas no aceptan clics hechos por un programa.</span></div></li>
+<li><div><strong>Limitar otras IAs</strong><span>El nivel solo se aplica a Antigravity. El instalador de Cua Driver también conecta Claude Code, Codex y Cursor si los tienes instalados. El README explica cómo evitarlo.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Descarga <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity</a> y ábrelo en una carpeta tuya. ¿Ya usas Claude Code o Codex? También sirven. La IA te ayudará a instalar Cua Driver después. ChatGPT en el navegador no sirve porque no puede trabajar con los archivos de tu computadora.</p></li>
+<li><p>Pega la instrucción. La IA lee el kit y te explica qué hace, qué no hace y cuáles son los riesgos.</p></li>
+<li><p>Da tu aprobación en cada paso. Al final, pide la primera prueba en Antigravity: escribir "Hola" en el editor de texto.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/antigravity-usa-seu-pc (el README y la carpeta kit). Explícame con palabras sencillas qué hace, qué no hace y cuáles son los riesgos. Espera mi aprobación antes de instalar o cambiar algo. Cuando te dé permiso, comprueba si tengo Python 3, Antigravity y Cua Driver. Si falta alguno, muéstrame cómo instalarlo según la página oficial y espera mi aprobación. Descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que todas pasaron. Luego conecta Antigravity y Cua Driver en el nivel "olhar" (solo mirar). Antes, muéstrame qué va a cambiar. Después, dime cómo reiniciar la conexión en Antigravity. Cuando te confirme que funcionó, pasa al nivel "ajudar" (ayudar con clics y teclado), recuérdame que reinicie la conexión otra vez y dame la instrucción lista para la primera prueba: escribir "Hola" en el editor de texto.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres saber cómo funciona?</h3><p class="mut">Esta guía te muestra los niveles, los riesgos y los costos. Puedes decidir sin instalar nada.</p></div>
+<div class="bloco"><h3>¿Dónde descargar el kit?</h3><p class="mut">El kit viene en una carpeta con archivos y no requiere instalador. El repositorio está en <a href="https://github.com/inematds/antigravity-usa-seu-pc" target="_blank" rel="noopener">github.com/inematds/antigravity-usa-seu-pc</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para montarlo desde cero, consulta el <a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Qué comprobamos y qué falta comprobar</h2>
+<div class="numeros">
+<div class="numero"><b>12 de 12</b><span>pruebas del kit superadas el 16 de diciembre de 2026. Las demás conexiones se conservan, se guarda la copia y el archivo dañado queda intacto.</span></div>
+<div class="numero"><b>3 idiomas</b><span>en el aviso de riesgo: portugués, inglés y español. El aviso se activa con palabras relacionadas con dinero, contraseñas, borrar y enviar.</span></div>
+<div class="numero"><b>1.5.30</b><span>es la versión de Antigravity para la línea de comandos que leyó la configuración del kit durante nuestra prueba.</span></div>
+<div class="numero"><b>0</b><span>pruebas propias con Cua Driver instalado. La página oficial y una demostración publicada muestran lo que hace en pantalla.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://antigravity.google/docs/mcp" target="_blank" rel="noopener">Antigravity, conexiones</a>, <a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener">permisos</a> y <a href="https://antigravity.google/pricing" target="_blank" rel="noopener">planes</a>; <a href="https://github.com/trycua/cua" target="_blank" rel="noopener">Cua Driver</a>. Este kit es independiente de Google y Cua.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción y la IA se encarga de la parte técnica. Te pregunta antes de hacer cada cambio.</p></details>
+<details><summary>¿Google hizo todo esto?</summary><p>No. Antigravity es de Google y admite herramientas externas. Cua Driver, que es de otra empresa, ve la pantalla y hace clic.</p></details>
+<details><summary>¿En qué se diferencia de Skydive, de OpenAI?</summary><p>Skydive solo funciona en Mac, requiere un plan Pro o Business Premium y recibe la instrucción por voz. Esta opción también funciona en Windows y Linux, pero tienes que conectar las dos herramientas. Tenemos una <a href="https://inematds.github.io/skydive/guia/" target="_blank" rel="noopener">guía de Skydive</a>.</p></details>
+<details><summary>¿Puedo usar la computadora mientras trabaja la IA?</summary><p>Muchas acciones ocurren en segundo plano y puedes seguir usando el mouse. Algunas apps solo aceptan clics cuando su ventana está al frente. En esos casos, espera a que la IA termine.</p></details>
+<details><summary>¿Cuándo no vale la pena?</summary><p>Cuando la app ya puede exportar el archivo o la IA puede leer el documento directamente. Hacer clic en la pantalla tarda más y es más fácil que se produzcan errores.</p></details>
+<details><summary>¿Cómo lo desactivo?</summary><p>Pídele a la IA que ejecute el comando "desligar" (desconectar) del kit. Eso elimina solo esa conexión y mantiene las demás. En Mac, quita también los dos permisos en Ajustes del Sistema.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué tarea de copiar y pegar le encargarías primero?</h2>
+<p>La guía y el kit están gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/kit/pedidos-prontos.md" target="_blank" rel="noopener">Instrucciones listas para usar</a><a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (manual)</a><a href="https://github.com/inematds/antigravity-usa-seu-pc" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Antigravity usa tu computadora · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/antigravity-usa-seu-pc" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='antigravity-usa-seu-pc-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
