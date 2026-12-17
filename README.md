@@ -59,7 +59,7 @@ cua-driver permissions grant                                      # só macOS: a
 cua-driver doctor                                                 # confere a instalação
 ```
 
-**Atenção:** esse instalador também liga o Cua Driver ao Claude Code, ao Codex e ao Cursor, se você os tiver, sem o limite deste kit. Para evitar em macOS e Linux, rode antes `export CUA_DRIVER_NO_CONNECT=1`. O programa envia dados de uso sem conteúdo; `cua-driver telemetry disable` desliga.
+**Atenção:** esse instalador também liga o Cua Driver ao Claude Code, ao Codex e ao Cursor, se você os tiver, sem o limite deste kit. Para evitar, rode antes `export CUA_DRIVER_NO_CONNECT=1` (macOS e Linux) ou `$env:CUA_DRIVER_NO_CONNECT=1` (Windows, no mesmo PowerShell). O programa envia dados de uso sem conteúdo; `cua-driver telemetry disable` desliga. No Windows, segundo o instalador, a instalação é toda automática, não pede administrador e cria uma tarefa que liga o Cua Driver quando você entra no Windows.
 
 ### Níveis
 
@@ -82,10 +82,19 @@ O limite usa o campo `enabledTools` do Antigravity, na entrada `cua-driver` de `
 | [`kit/pedidos-prontos.md`](kit/pedidos-prontos.md) | seis pedidos para copiar |
 | [`kit/seguranca.md`](kit/seguranca.md) | cuidados e o que o limite não cobre |
 | [`kit/qual-escolher.md`](kit/qual-escolher.md) | este caminho ou o Skydive |
+| [`kit/linux-e-servidor.md`](kit/linux-e-servidor.md) | Linux e servidor sem monitor: o que vimos no teste real |
+| [`kit/tela-virtual.sh`](kit/tela-virtual.sh) | liga uma tela virtual num servidor para o Cua Driver |
 
 ### O que foi testado e o que não foi
 
-Os 12 testes cobrem: só mostrar não grava; outras conexões preservadas; cópia de segurança; rodar duas vezes; os três níveis; arquivo quebrado não é tocado; desligar; a frase do pedido nas três línguas; riscos nas três línguas; tarefa comum sem alarme; dado faltando; código de saída. O Antigravity CLI 1.5.30 leu a configuração gerada em 16/12/2026. **Não testamos** com o Cua Driver instalado, nem o limite com a IA em uso.
+Os 12 testes cobrem: só mostrar não grava; outras conexões preservadas; cópia de segurança; rodar duas vezes; os três níveis; arquivo quebrado não é tocado; desligar; a frase do pedido nas três línguas; riscos nas três línguas; tarefa comum sem alarme; dado faltando; código de saída. O Antigravity CLI 1.5.30 leu a configuração gerada em 16/12/2026.
+
+**Teste real em 17/12/2026, com o Cua Driver 0.73.7:**
+
+- **Linux ARM (Ubuntu 24.04, GNOME em X11, área de trabalho remota):** o kit ligou no nível "ajudar". A pedido em português, o Antigravity CLI achou a Calculadora, clicou C, 1, 2, ×, 1, 2 e = e leu 144 no visor. Conferimos com uma captura nossa.
+- **Servidor sem monitor (Ubuntu 26.04, x86_64, 2 GB):** com a tela virtual do [`kit/tela-virtual.sh`](kit/tela-virtual.sh), o Antigravity rodando em outro computador, ligado por SSH ao Cua Driver do servidor, calculou 9 × 8 = 72 no xcalc.
+
+O que aprendemos no teste está em [`kit/linux-e-servidor.md`](kit/linux-e-servidor.md). **Não testamos** no macOS nem no Windows, nem no app do Antigravity (só no CLI). Também não testamos se o limite recusa uma ferramenta fora do nível com a IA em uso.
 
 ## Fontes oficiais
 

@@ -59,7 +59,7 @@ cua-driver permissions grant                                      # macOS only: 
 cua-driver doctor                                                 # checks the installation
 ```
 
-**Important** — This installer also connects Cua Driver to Claude Code, Codex, and Cursor if you have them installed. Those connections have unrestricted access to Cua Driver. To skip those connections on macOS and Linux, run `export CUA_DRIVER_NO_CONNECT=1` before installing. The program sends usage data without sending content. Run `cua-driver telemetry disable` to turn off telemetry.
+**Caution:** This installer also connects Cua Driver to Claude Code, Codex, and Cursor if you have them installed, without this kit’s restriction. To prevent this, first run `export CUA_DRIVER_NO_CONNECT=1` (macOS and Linux) or `$env:CUA_DRIVER_NO_CONNECT=1` (Windows, in the same PowerShell session). The program sends usage data without including content. Run `cua-driver telemetry disable` to turn it off. According to the installer, on Windows the installation is fully automatic, requires no administrator privileges, and creates a task that starts Cua Driver when you sign in to Windows.
 
 ### Levels
 
@@ -82,10 +82,19 @@ The kit sets the limit through Antigravity’s `enabledTools` field in the `cua-
 | [`kit/pedidos-prontos.md`](kit/pedidos-prontos.md) | Six prompts to copy |
 | [`kit/seguranca.md`](kit/seguranca.md) | Precautions and gaps in the tool restrictions |
 | [`kit/qual-escolher.md`](kit/qual-escolher.md) | How to choose between this kit and Skydive |
+| [`kit/linux-e-servidor.md`](kit/linux-e-servidor.md) | Linux and headless servers: what we observed in the real-world test |
+| [`kit/tela-virtual.sh`](kit/tela-virtual.sh) | Starts a virtual display on a server for Cua Driver |
 
 ### Test coverage and verification
 
-The 12 tests cover preview mode leaving files untouched, preservation of other connections, backup creation, repeat runs, all three levels, leaving malformed files untouched, disconnection, prompt wording in all three languages, risk detection in all three languages, ordinary tasks running without alerts, missing input, and exit codes. Antigravity CLI 1.5.30 read the generated configuration on December 16, 2026. **Testing stopped at configuration validation.** Running the kit with Cua Driver installed and checking the limits during live AI use are still unverified.
+The 12 tests cover preview mode leaving files untouched, preservation of other connections, backup creation, repeat runs, all three levels, leaving malformed files untouched, disconnection, prompt wording in all three languages, risk detection in all three languages, ordinary tasks running without alerts, missing input, and exit codes. Antigravity CLI 1.5.30 read the generated configuration on December 16, 2026.
+
+**Real-world test on December 17, 2026, with Cua Driver 0.73.7:**
+
+- **ARM Linux (Ubuntu 24.04, GNOME on X11, remote desktop):** The kit was set to the "ajudar" level. In response to a request in Portuguese, Antigravity CLI found Calculator, clicked C, 1, 2, ×, 1, 2, and =, and read 144 from the display. We verified it with a screenshot we took ourselves.
+- **Headless server (Ubuntu 26.04, x86_64, 2 GB):** Using the virtual display provided by [`kit/tela-virtual.sh`](kit/tela-virtual.sh), Antigravity running on another computer connected over SSH to Cua Driver on the server and calculated 9 × 8 = 72 in xcalc.
+
+See [`kit/linux-e-servidor.md`](kit/linux-e-servidor.md) for what we learned. **We did not test** on macOS or Windows. We tested the Antigravity CLI only. We also did not test whether the restriction blocks a tool outside the selected level while the AI is in use.
 
 ## Official sources
 
