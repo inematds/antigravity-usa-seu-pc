@@ -341,6 +341,8 @@
 
 <main>
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
 <p class="frase"><strong>You want the AI to get things done in your apps, beyond telling you how.</strong> This free kit gives you three things:</p>
@@ -354,6 +356,8 @@
 <p class="sub">Cua Driver is a free program you install on your computer. It shows the AI which windows are open and follows its instructions to open apps, click, and type. Antigravity decides what to do. You approve the actions.</p>
 <p class="analogia"><b>Like in everyday life:</b> Antigravity does the thinking, and Cua Driver is its eyes and hands. The kit is like an access badge that controls which doors they can open.</p>
 </div></div></section>
+
+
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
@@ -373,6 +377,8 @@
 <p class="usa">Use the secure connection and the tool limit</p></article>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="The kit’s steps: install, choose a level, connect, write the prompt, approve, and check" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
@@ -404,6 +410,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 levels</p>
@@ -465,6 +473,8 @@
 </div>
 </div></section>
 
+
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
 <h2>Two questions before you turn it on</h2>
@@ -517,25 +527,27 @@
 </div>
 </div></section>
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need and what the kit can’t guarantee</h2>
+<h2>What you need and what the kit doesn’t promise</h2>
 <div class="duas">
 <div class="bloco">
 <h3>You’ll need</h3>
 <ul class="lista sim">
-<li><div><strong>A computer with a screen</strong><span>A Mac running macOS 14 or later, a Windows 10 or 11 PC, or a computer running 64-bit Linux.</span></div></li>
-<li><div><strong>Antigravity and Cua Driver</strong><span>The prompt below helps you install them and always asks for your permission.</span></div></li>
+<li><div><strong>A computer with a display</strong><span>A Mac running macOS 14 or later, Windows 10 or 11, or 64-bit Linux. You can also use a server without a monitor by setting up a virtual display (see “Where to run it”).</span></div></li>
+<li><div><strong>Antigravity and Cua Driver</strong><span>The prompt below helps you install both with your approval.</span></div></li>
 <li><div><strong>Python 3</strong><span>The kit is written in Python. We tested it on Linux on December 16, 2026.</span></div></li>
-<li><div><strong>An AI that can work with files, for easier setup</strong><span>You can use Antigravity itself, Claude Code, or Codex.</span></div></li>
+<li><div><strong>An AI that can edit files for the easiest setup</strong><span>You can use Antigravity itself, Claude Code, or Codex.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>What the kit can’t guarantee</h3>
+<h3>What the kit doesn’t promise</h3>
 <ul class="lista">
-<li><div><strong>That the AI will always get it right</strong><span>Things can move around on the screen, and the AI might click the wrong button.</span></div></li>
-<li><div><strong>That every app will work</strong><span>Some apps block automated clicks.</span></div></li>
-<li><div><strong>That the kit can restrict other AIs</strong><span>The level you choose applies only to Antigravity. The Cua Driver installer also enables access for Claude Code, Codex, and Cursor if they’re installed. The README shows you how to prevent that.</span></div></li>
+<li><div><strong>That the AI will always get it right</strong><span>Things can move around on the screen, and the AI may click the wrong button.</span></div></li>
+<li><div><strong>That every app will work</strong><span>Some apps ignore automated clicks.</span></div></li>
+<li><div><strong>That it will limit other AIs</strong><span>The level applies only to Antigravity. The Cua Driver installer also connects Claude Code, Codex, and Cursor if you have them installed. The README shows how to skip those connections.</span></div></li>
 </ul>
 </div>
 </div>
@@ -565,11 +577,60 @@
 </div>
 </div></div></section>
 
+
+
+<section id="onde"><div class="wrap">
+<p class="kicker">Where to run it</p>
+<h2>On your computer, on Linux, or on a server without a screen</h2>
+<p class="sub">The kit is the same in all three setups. The installation steps and precautions vary.</p>
+<div class="cartoes3">
+<div class="bloco">
+<h3>Windows or Mac</h3>
+<ul class="lista sim">
+<li><div><strong>Antigravity</strong><span>Download the app from the official website.</span></div></li>
+<li><div><strong>Cua Driver</strong><span>On Windows, one PowerShell command installs it without administrator access. The prompt above runs it with your permission.</span></div></li>
+<li><div><strong>Before you start</strong><span>The AI shares your screen. Close any banking or password windows first. On Mac, give Cua Driver the two permissions it asks for, Accessibility and Screen Recording.</span></div></li>
+</ul>
+<p class="mut">We haven’t tested on Windows or Mac yet. These steps come from the installer and the official website.</p>
+</div>
+<div class="bloco">
+<h3>Linux with a desktop</h3>
+<ul class="lista sim">
+<li><div><strong>X11 (Xorg) display mode</strong><span>We tested it in GNOME. Newer versions of Ubuntu use Wayland. Cua Driver says it works there with some limits. We haven’t tested it there yet. If you run into trouble, choose "Ubuntu on Xorg" on the login screen.</span></div></li>
+<li><div><strong>Installation</strong><span>Run one command in the terminal. The README shows how to install without enabling Claude Code or Codex.</span></div></li>
+<li><div><strong>Tested on December 17, 2026</strong><span>Antigravity opened the calculator and worked out 12 × 12 = 144.</span></div></li>
+</ul>
+<p class="mut">If Linux won’t let the AI read the buttons, it uses an image of the screen to decide where to click. That works, though it’s easier to miss a button if the window moves.</p>
+</div>
+<div class="bloco">
+<h3>Server without a screen (VPS)</h3>
+<ul class="lista sim">
+<li><div><strong>A virtual screen</strong><span>The kit includes a script that turns this screen on and off.</span></div></li>
+<li><div><strong>Antigravity stays on your computer</strong><span>It controls the server’s screen over a secure connection called SSH. You don’t need to sign in to your Google account on the server.</span></div></li>
+<li><div><strong>Tested on December 17, 2026</strong><span>On a server with 2 GB of memory, it worked out 9 × 8 = 72.</span></div></li>
+</ul>
+<p class="mut">The kit’s level limit doesn’t apply to this connection. Use it for testing, then turn off the virtual screen. The steps are in <a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/kit/linux-e-servidor.md" target="_blank" rel="noopener">linux-e-servidor.md</a>.</p>
+</div>
+</div>
+<h3 style="margin-top:44px">How fast is it?</h3>
+<p class="sub">We used the test clock, so these times are approximate.</p>
+<div class="numeros">
+<div class="numero"><b>1.5 to 2 min</b><span>for Antigravity to work out 12 × 12 on the calculator. It checked the screen twice and clicked 7 times.</span></div>
+<div class="numero"><b>~1 min 20 sec</b><span>to work out 9 × 8 on the server over SSH. In this test, the server wasn’t any slower.</span></div>
+<div class="numero"><b>seconds</b><span>to send the same clicks directly without AI. Most of the time goes into the AI deciding what to do at each step.</span></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> Think of it as an intern on their first day. You’re faster at doing a single calculation yourself. If the same task needs doing in 30 spreadsheets, you can hand it over and work on something else. On the free plan, each step uses some of your weekly quota.</p>
+</div></section>
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>See the project in action</h2>
 
+
+
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -579,12 +640,12 @@
 <p class="kicker">Measured</p>
 <h2>What we checked and what we still need to check</h2>
 <div class="numeros">
-<div class="numero"><b>12 out of 12</b><span>kit tests passed on December 16, 2026. The kit keeps other connections in place, saves a copy, and leaves a damaged file untouched.</span></div>
-<div class="numero"><b>3 languages</b><span>supported by the risk warning: Portuguese, English, and Spanish. It looks for words related to money, passwords, deleting, and sending.</span></div>
-<div class="numero"><b>1.5.30</b><span>is the command-line version of Antigravity that read the kit’s settings in our test.</span></div>
-<div class="numero"><b>0</b><span>tests run by us with Cua Driver installed. Our description of what it does on screen comes from the official page and a published demo.</span></div>
+<div class="numero"><b>12 out of 12</b><span>kit tests passed on December 16, 2026. The kit keeps the other connections, saves a copy, and leaves the damaged file untouched.</span></div>
+<div class="numero"><b>3 languages</b><span>in the risk warning: Portuguese, English, and Spanish. The kit looks for words about money, passwords, deleting, and sending.</span></div>
+<div class="numero"><b>1.5.30</b><span>is the version of the Antigravity command-line tool that read the kit’s settings in our test.</span></div>
+<div class="numero"><b>144 and 72</b><span>were the correct answers in our live test on December 17, 2026, using Cua Driver 0.73.7. We tested on Linux and on a server with no display. We still need to test on Mac and Windows.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: Antigravity <a href="https://antigravity.google/docs/mcp" target="_blank" rel="noopener">connections</a>, <a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener">permissions</a>, and <a href="https://antigravity.google/pricing" target="_blank" rel="noopener">plans</a>, plus <a href="https://github.com/trycua/cua" target="_blank" rel="noopener">Cua Driver</a>. This kit is unofficial and independent of Google and Cua.</p>
+<p class="sub" style="font-size:.93rem">Sources include Antigravity’s docs on <a href="https://antigravity.google/docs/mcp" target="_blank" rel="noopener">connections</a>, <a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener">permissions</a>, and <a href="https://antigravity.google/pricing" target="_blank" rel="noopener">plans</a>, along with <a href="https://github.com/trycua/cua" target="_blank" rel="noopener">Cua Driver</a>. This is an unofficial kit independent of Google and Cua.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -599,6 +660,8 @@
 <details><summary>How do I turn it off?</summary><p>Ask the AI to run the kit's "desligar" (disconnect) command. It removes only this connection and leaves the others in place. On Mac, also revoke both permissions in System Settings.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>What copy-and-paste task would you hand off first?</h2>

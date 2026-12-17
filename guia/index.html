@@ -524,7 +524,7 @@
 <div class="bloco">
 <h3>Você precisa de</h3>
 <ul class="lista sim">
-<li><div><strong>Um computador com tela</strong><span>Mac com o macOS 14 ou mais novo, Windows 10 ou 11, ou Linux de 64 bits.</span></div></li>
+<li><div><strong>Um computador com tela</strong><span>Mac com o macOS 14 ou mais novo, Windows 10 ou 11, ou Linux de 64 bits. Também dá num servidor sem tela, com uma tela virtual (veja "Onde rodar").</span></div></li>
 <li><div><strong>O Antigravity e o Cua Driver</strong><span>o pedido abaixo ajuda a instalar, sempre com o seu sim.</span></div></li>
 <li><div><strong>Python 3</strong><span>é a linguagem em que o kit foi escrito. Testamos no Linux, em 16/12/2026.</span></div></li>
 <li><div><strong>Uma IA que mexe em arquivos, para o jeito mais fácil</strong><span>pode ser o próprio Antigravity, o Claude Code ou o Codex.</span></div></li>
@@ -565,6 +565,49 @@
 </div>
 </div></div></section>
 
+<section id="onde"><div class="wrap">
+<p class="kicker">Onde rodar</p>
+<h2>No seu computador, no Linux ou num servidor sem tela</h2>
+<p class="sub">O kit é o mesmo nos três. Muda como você instala e o que pede cuidado.</p>
+<div class="cartoes3">
+<div class="bloco">
+<h3>Windows ou Mac</h3>
+<ul class="lista sim">
+<li><div><strong>O Antigravity</strong><span>baixe o app na página oficial.</span></div></li>
+<li><div><strong>O Cua Driver</strong><span>no Windows, um comando no PowerShell, sem pedir administrador. O pedido acima faz isso com o seu sim.</span></div></li>
+<li><div><strong>O cuidado</strong><span>a IA usa a mesma tela que você: feche banco e senhas antes. No Mac, libere os dois acessos que o Cua Driver pede: Acessibilidade e Gravação de Tela.</span></div></li>
+</ul>
+<p class="mut">Ainda não testamos no Windows nem no Mac. O que está aqui vem do instalador e da página oficial.</p>
+</div>
+<div class="bloco">
+<h3>Linux com área de trabalho</h3>
+<ul class="lista sim">
+<li><div><strong>O modo gráfico X11 (Xorg)</strong><span>foi onde testamos, no GNOME. O Ubuntu novo vem com outro modo, o Wayland: ali o Cua Driver promete funcionar com limites, mas não testamos. Se der problema, escolha "Ubuntu on Xorg" na tela de login.</span></div></li>
+<li><div><strong>A instalação</strong><span>é um comando no terminal. O README mostra como instalar sem ligar o Claude Code e o Codex.</span></div></li>
+<li><div><strong>Testado em 17/12/2026</strong><span>o Antigravity abriu a calculadora e fez 12 × 12 = 144.</span></div></li>
+</ul>
+<p class="mut">Se o Linux não deixar a IA "ler" os botões, ela clica pela imagem da tela. Funciona, mas erra mais fácil se a janela mudar de lugar.</p>
+</div>
+<div class="bloco">
+<h3>Servidor sem tela (VPS)</h3>
+<ul class="lista sim">
+<li><div><strong>Uma tela virtual</strong><span>o kit traz um script que liga e desliga essa tela.</span></div></li>
+<li><div><strong>O Antigravity fica no seu computador</strong><span>e controla a tela do servidor pelo SSH, a conexão segura com o servidor. Você não precisa entrar na sua conta Google no servidor.</span></div></li>
+<li><div><strong>Testado em 17/12/2026</strong><span>num servidor de 2 GB de memória, fez 9 × 8 = 72.</span></div></li>
+</ul>
+<p class="mut">Essa ligação não tem o limite de nível do kit. Use para teste e desligue a tela depois. O passo a passo está em <a href="https://github.com/inematds/antigravity-usa-seu-pc/blob/main/kit/linux-e-servidor.md" target="_blank" rel="noopener">linux-e-servidor.md</a>.</p>
+</div>
+</div>
+<h3 style="margin-top:44px">E a velocidade?</h3>
+<p class="sub">Medimos pelo relógio do teste, então os tempos são aproximados.</p>
+<div class="numeros">
+<div class="numero"><b>1,5 a 2 min</b><span>para o Antigravity fazer 12 × 12 na calculadora: olhar a tela duas vezes e dar 7 cliques.</span></div>
+<div class="numero"><b>~1 min 20 s</b><span>para a conta 9 × 8 no servidor, controlado pelo SSH. Neste teste, o servidor não foi mais lento.</span></div>
+<div class="numero"><b>segundos</b><span>para os mesmos cliques mandados direto, sem IA. O que demora é a IA pensar cada passo, não o clique.</span></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é um estagiário no primeiro dia. Uma conta você faz mais rápido. Para repetir a mesma tarefa em 30 planilhas, vale deixar com ele enquanto você cuida de outra coisa. No plano grátis, cada passo gasta um pouco da cota da semana.</p>
+</div></section>
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Vídeos</p>
 <h2>Veja o projeto em vídeo</h2>
@@ -579,7 +622,7 @@
 <div class="numero"><b>12 de 12</b><span>testes do kit passando em 16/12/2026: as outras conexões ficam, a cópia é guardada e o arquivo com defeito não é tocado.</span></div>
 <div class="numero"><b>3 línguas</b><span>no aviso de risco: português, inglês e espanhol. Ele procura palavras de dinheiro, senha, apagar e enviar.</span></div>
 <div class="numero"><b>1.5.30</b><span>é a versão do Antigravity de linha de comando que leu a configuração do kit no nosso teste.</span></div>
-<div class="numero"><b>0</b><span>testes nossos com o Cua Driver instalado. O que ele faz na tela vem da página oficial e de uma demonstração publicada.</span></div>
+<div class="numero"><b>144 e 72</b><span>contas certas no teste real de 17/12/2026, com o Cua Driver 0.73.7: no Linux e num servidor sem tela. No Mac e no Windows ainda não testamos.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Fontes: <a href="https://antigravity.google/docs/mcp" target="_blank" rel="noopener">Antigravity, conexões</a>, <a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener">permissões</a> e <a href="https://antigravity.google/pricing" target="_blank" rel="noopener">planos</a>; <a href="https://github.com/trycua/cua" target="_blank" rel="noopener">Cua Driver</a>. Este kit não é oficial do Google nem da Cua.</p>
 </div></section>
