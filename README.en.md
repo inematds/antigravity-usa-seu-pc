@@ -27,6 +27,13 @@ Read the repository at https://github.com/inematds/antigravity-usa-seu-pc, inclu
 - **Just want to understand how it works?** The [guide](https://inematds.github.io/antigravity-usa-seu-pc/guia/en/) explains how it works, its limits, and the risks.
 - **Where can I download it?** The kit comes as a folder of Python files at https://github.com/inematds/antigravity-usa-seu-pc. It has no installer.
 
+## How much it costs
+
+The guide, the kit, and Cua Driver are free. Antigravity has a zero-dollar plan with a weekly quota and paid plans with more model options (checked on December 16, 2026). Check the pricing on the official site. The kit doesn't charge for usage.
+
+- **🧠 AI:** Antigravity reads the screen, plans, clicks, and types. Each task uses up your plan's quota. If another AI installs the kit for you, it uses that AI's limit.
+- **⚙️ Software, no AI:** The kit's commands check, connect, disconnect, and build the prompt on your computer, with no AI involved. Cua Driver only carries out the clicks the AI tells it to make.
+
 ## What’s in the kit
 
 This kit helps you use Antigravity to work in the apps on your computer at the access level you choose. It also builds prompts that tell the AI to wait for your approval before it sends, publishes, deletes, or pays for anything. Here’s what you get:

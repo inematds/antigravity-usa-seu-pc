@@ -27,6 +27,13 @@ Leia o repositório https://github.com/inematds/antigravity-usa-seu-pc (o README
 - **Quer só entender?** O [guia](https://inematds.github.io/antigravity-usa-seu-pc/guia/) mostra como funciona, os limites e os riscos.
 - **Onde baixar?** Não há instalador do kit: é uma pasta de arquivos Python em https://github.com/inematds/antigravity-usa-seu-pc
 
+## Quanto custa
+
+O guia, o kit e o Cua Driver são gratuitos. O Antigravity tem um plano de zero dólar com cota semanal e planos pagos com mais opções de modelo (conferido em 16/12/2026). Confira o preço no site oficial. O kit não cobra por uso.
+
+- **🧠 IA:** O Antigravity lê a tela, planeja, clica e digita. Cada tarefa gasta a cota do seu plano. Se outra IA instalar o kit para você, gasta o limite dela.
+- **⚙️ Programa, sem IA:** Os comandos do kit checam, ligam, desligam e montam o pedido no seu computador, sem IA. O Cua Driver só cumpre os cliques que a IA manda.
+
 ## O que vem no kit
 
 Este kit serve para o Antigravity usar os apps do seu computador no nível que você escolhe, e monta pedidos que mandam esperar seu sim antes de enviar, publicar, apagar ou pagar. Para isso, você recebe:

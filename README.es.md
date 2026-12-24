@@ -27,6 +27,13 @@ Lee el repositorio https://github.com/inematds/antigravity-usa-seu-pc (el README
 - **¿Solo quieres entenderlo?** La [guía](https://inematds.github.io/antigravity-usa-seu-pc/guia/es/) explica cómo funciona, cuáles son sus límites y qué riesgos tiene.
 - **¿Dónde lo descargas?** El kit viene como una carpeta de archivos Python, sin instalador, en https://github.com/inematds/antigravity-usa-seu-pc
 
+## Cuánto cuesta
+
+La guía, el kit y Cua Driver son gratuitos. Antigravity tiene un plan de cero dólares con cuota semanal y planes de pago con más opciones de modelo (verificado el 16/12/2026). Consulta el precio en el sitio oficial. El kit no cobra por uso.
+
+- **🧠 IA:** Antigravity lee la pantalla, planifica, hace clic y escribe. Cada tarea consume la cuota de tu plan. Si otra IA instala el kit por ti, consume el límite de ella.
+- **⚙️ Programa, sin IA:** Los comandos del kit revisan, activan, desactivan y arman la instrucción en tu computadora, sin IA. Cua Driver solo ejecuta los clics que la IA le indica.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a usar Antigravity con las apps de tu computadora en el nivel que elijas. También prepara instrucciones para que la IA espere tu aprobación antes de enviar, publicar, borrar o pagar. Para eso, recibes lo siguiente:
