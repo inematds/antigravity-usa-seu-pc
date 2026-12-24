@@ -27,6 +27,26 @@ Leia o repositório https://github.com/inematds/antigravity-usa-seu-pc (o README
 - **Quer só entender?** O [guia](https://inematds.github.io/antigravity-usa-seu-pc/guia/) mostra como funciona, os limites e os riscos.
 - **Onde baixar?** Não há instalador do kit: é uma pasta de arquivos Python em https://github.com/inematds/antigravity-usa-seu-pc
 
+## O que vem no kit
+
+Este kit serve para o Antigravity usar os apps do seu computador no nível que você escolhe, e monta pedidos que mandam esperar seu sim antes de enviar, publicar, apagar ou pagar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Ligação com três níveis](controle/ligar.py)**: liga o Cua Driver ao Antigravity no nível olhar, ajudar ou completo. Mostra a mudança antes e guarda cópia ao gravar.
+- **[Checagem e desligamento](controle/__main__.py)**: mostra se o Cua Driver está instalado e ligado, e em que nível. Também desfaz a ligação sem tirar as outras conexões.
+- **[Montador de pedidos](controle/pedido.py)**: monta o texto com tarefa, apps e seis regras, em três línguas. Avisa se achar palavras de dinheiro, senha, apagar ou enviar.
+- **[Seis pedidos prontos](kit/pedidos-prontos.md)**: traz textos para copiar: primeiro teste, só olhar, PDF para planilha, cadastro, passar tarefa a outra IA e parar tudo.
+- **[Ficha de segurança](kit/seguranca.md)**: explica o que fechar antes de começar, como responder às aprovações e o que o limite do kit não cobre.
+
+**O que vem junto**
+
+- **[Comparação com o Skydive](kit/qual-escolher.md)**: compara os dois caminhos em computador, plano, jeito de pedir e montagem, e lembra quando é melhor não usar nenhum.
+- **[Ficha de Linux e servidor](kit/linux-e-servidor.md)**: conta o que vimos no teste real e ensina a preparar o Linux e um servidor sem monitor, com os erros mais comuns.
+- **[Tela virtual para servidor](kit/tela-virtual.sh)**: liga uma tela simulada num servidor Linux sem monitor e inicia o Cua Driver nela. Também desliga tudo depois.
+- **[Playbook](PLAYBOOK.md)**: mostra como refazer o kit do zero: pastas, desenho das ligações, um pedido para a IA criar o código e a ordem dos testes.
+- **[12 testes automáticos](tests/test_controle.py)**: confere se o programa preserva as outras conexões, guarda cópia, respeita os níveis e avisa dos riscos no pedido.
+
 ## O processo, do início ao fim (8 passos)
 
 🧠 = você · ⚙️ = script do kit (sem IA, sem internet) · 🤖 = a IA trabalhando por você

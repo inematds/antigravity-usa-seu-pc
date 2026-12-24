@@ -27,6 +27,26 @@ Read the repository at https://github.com/inematds/antigravity-usa-seu-pc, inclu
 - **Just want to understand how it works?** The [guide](https://inematds.github.io/antigravity-usa-seu-pc/guia/en/) explains how it works, its limits, and the risks.
 - **Where can I download it?** The kit comes as a folder of Python files at https://github.com/inematds/antigravity-usa-seu-pc. It has no installer.
 
+## What’s in the kit
+
+This kit helps you use Antigravity to work in the apps on your computer at the access level you choose. It also builds prompts that tell the AI to wait for your approval before it sends, publishes, deletes, or pays for anything. Here’s what you get:
+
+**Main components**
+
+- **[Connection with three access levels](controle/ligar.py)**: connects Cua Driver to Antigravity at the View, Help, or Full Access level. It shows you what will change and backs up your settings when you save.
+- **[Check and disconnect](controle/__main__.py)**: checks whether Cua Driver is installed and connected, and shows the current access level. It can also disconnect Cua Driver while keeping your other connections intact.
+- **[Prompt builder](controle/pedido.py)**: builds a prompt in one of three languages with your task, the apps the AI can use, and six rules. It flags words related to money, passwords, deleting, or sending.
+- **[Six ready-to-use prompts (in Portuguese)](kit/pedidos-prontos.md)**: gives you prompts to copy for running your first test, viewing the screen, moving data from a PDF to a spreadsheet, filling out a registration form, handing a task off to another AI, and stopping everything.
+- **[Safety checklist (in Portuguese)](kit/seguranca.md)**: explains what to close before you start, how to respond to approval requests, and what the kit’s access limits don’t cover.
+
+**What else is included**
+
+- **[Comparison with Skydive (in Portuguese)](kit/qual-escolher.md)**: compares the two options by computer requirements, subscription plans, how you write prompts, and setup. It also explains when to skip both.
+- **[Linux and server setup guide (in Portuguese)](kit/linux-e-servidor.md)**: reports what we saw in testing and walks you through setup on Linux, including on a server without a monitor. It also covers common errors.
+- **[Virtual display for servers](kit/tela-virtual.sh)**: starts a virtual display on a Linux server without a monitor and runs Cua Driver on it. It can also shut both down when you’re done.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to rebuild the kit from scratch, with a folder structure, a connection diagram, a prompt for the AI to write the code, and the order to run the tests.
+- **[12 automated tests](tests/test_controle.py)**: verify that the program keeps your existing connections intact, backs up your settings, respects the access levels, and flags potential risks in your prompt.
+
 ## The process from start to finish (8 steps)
 
 🧠 = you · ⚙️ = kit script (no AI or internet required) · 🤖 = the AI working for you

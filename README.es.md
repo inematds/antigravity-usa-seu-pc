@@ -27,6 +27,26 @@ Lee el repositorio https://github.com/inematds/antigravity-usa-seu-pc (el README
 - **¿Solo quieres entenderlo?** La [guía](https://inematds.github.io/antigravity-usa-seu-pc/guia/es/) explica cómo funciona, cuáles son sus límites y qué riesgos tiene.
 - **¿Dónde lo descargas?** El kit viene como una carpeta de archivos Python, sin instalador, en https://github.com/inematds/antigravity-usa-seu-pc
 
+## Qué incluye el kit
+
+Este kit te ayuda a usar Antigravity con las apps de tu computadora en el nivel que elijas. También prepara instrucciones para que la IA espere tu aprobación antes de enviar, publicar, borrar o pagar. Para eso, recibes lo siguiente:
+
+**Los componentes principales**
+
+- **[Conexión con tres niveles](controle/ligar.py)**: conecta Cua Driver con Antigravity en el nivel Mirar, Ayudar o Completo. Te muestra qué va a cambiar y guarda una copia de la configuración al aplicar el cambio.
+- **[Verificación y desconexión](controle/__main__.py)**: te muestra si Cua Driver está instalado, si está conectado y en qué nivel. También permite quitar esa conexión sin borrar las demás.
+- **[Generador de instrucciones](controle/pedido.py)**: prepara un texto con la tarea, las apps y seis reglas, en tres idiomas. Te avisa si detecta palabras relacionadas con dinero, contraseñas, borrado o envío.
+- **[Seis instrucciones listas para usar (en portugués)](kit/pedidos-prontos.md)**: incluye textos para copiar y hacer la primera prueba, solo mirar, pasar datos de un PDF a una hoja de cálculo, completar un registro, pasarle una tarea a otra IA o detener todo.
+- **[Ficha de seguridad (en portugués)](kit/seguranca.md)**: te explica qué cerrar antes de empezar, cómo responder a las solicitudes de permiso y qué queda fuera del límite del kit.
+
+**Qué más incluye**
+
+- **[Comparación con Skydive (en portugués)](kit/qual-escolher.md)**: compara ambas opciones por la computadora que requieren, el plan, cómo das las instrucciones y cómo se configuran. También te indica cuándo conviene evitar ambas.
+- **[Ficha de Linux y servidores (en portugués)](kit/linux-e-servidor.md)**: te cuenta qué observamos en la prueba real, cómo preparar Linux y un servidor sin monitor, y cuáles son los errores más comunes.
+- **[Pantalla virtual para servidores](kit/tela-virtual.sh)**: activa una pantalla virtual en un servidor Linux sin monitor e inicia Cua Driver en ella. También permite apagar todo al terminar.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te muestra cómo recrear el kit desde cero e incluye la estructura de carpetas, un diagrama de las conexiones, una instrucción para que la IA escriba el código y el orden de las pruebas.
+- **[12 pruebas automatizadas](tests/test_controle.py)**: verifican que el programa conserve las demás conexiones, guarde una copia de la configuración, respete los niveles y te avise de posibles riesgos en la instrucción.
+
 ## El proceso, de principio a fin (8 pasos)
 
 🧠 = tú · ⚙️ = script del kit (sin IA, sin internet) · 🤖 = la IA trabajando por ti
