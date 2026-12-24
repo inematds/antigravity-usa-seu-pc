@@ -12,7 +12,7 @@ Antigravity es la app de agentes de IA de Google. Con Cua Driver, un programa de
 
 Guía completa **https://inematds.github.io/antigravity-usa-seu-pc/guia/es/**
 
-🎬 Video: [paso a paso para principiantes, en portugués (2 min)](https://www.youtube.com/watch?v=vSvRIBK4vVM)
+🎬 Video: [paso a paso para principiantes, en portugués (2 min)](https://www.youtube.com/watch?v=vSvRIBK4vVM) · [qué limitar antes de darle a una IA el ratón y el teclado, en portugués (1 min 42 s)](https://www.youtube.com/watch?v=Sex-frcq6MQ)
 
 Para construirlo desde cero, consulta [PLAYBOOK.md](PLAYBOOK.md).
 
