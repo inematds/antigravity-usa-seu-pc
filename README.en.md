@@ -12,7 +12,7 @@ Antigravity is Google’s AI agent app. With Cua Driver, an open-source program 
 
 Full guide **https://inematds.github.io/antigravity-usa-seu-pc/guia/en/**
 
-🎬 Video: [step by step for beginners, in Portuguese (2 min)](https://www.youtube.com/watch?v=vSvRIBK4vVM) · [what to limit before giving an AI your mouse and keyboard, in Portuguese (1 min 42 s)](https://www.youtube.com/watch?v=Sex-frcq6MQ)
+🎬 Video: [stop copying and pasting between AI and your apps, in Portuguese (1 min 42 s)](https://www.youtube.com/watch?v=4bJlBRUOnq4) · [step by step for beginners, in Portuguese (2 min)](https://www.youtube.com/watch?v=vSvRIBK4vVM) · [what to limit before giving an AI your mouse and keyboard, in Portuguese (1 min 42 s)](https://www.youtube.com/watch?v=Sex-frcq6MQ)
 
 Build from scratch with [PLAYBOOK.md](PLAYBOOK.md).
 
